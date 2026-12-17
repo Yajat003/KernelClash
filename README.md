@@ -61,9 +61,6 @@ The file has **no header row**. Each line is comma-separated:
 | 4 | `Entropy` | Entropy of the image |
 | 5 | `Class` | Target: **0 = Authentic**, **1 = Fake / forged** |
 
-Place the file at `data/data_banknote_authentication.txt`. The loader validates
-the column count, numeric values, missing values and that the labels are exactly
-`{0, 1}`.
 
 ---
 
@@ -73,7 +70,7 @@ the column count, numeric values, missing values and that the labels are exactly
 svmandmlp/
 │
 ├── data/
-│   └── data_banknote_authentication.txt   # input dataset (you provide this)
+│   └── data_banknote_authentication.txt   # input dataset
 │
 ├── outputs/                               # created/filled automatically
 │   ├── eda/                               # EDA figures and PCA projection
@@ -94,7 +91,7 @@ svmandmlp/
 │
 ├── main.py                                # entry point – runs the whole pipeline
 ├── requirements.txt                       # Python dependencies
-└── README.md                              # this file
+└── README.md                              
 ```
 
 ---
@@ -370,13 +367,13 @@ All files are written under `outputs/` and are overwritten on every run.
 
 ## 12. Team Contributions
 
-| Member | Load | Files | Responsibility |
-|---|---|---|---|
-| **M1** | Large | `src/evaluation.py`, `src/visualizations.py`, `src/svm_models.py` | Linear/Polynomial/RBF SVM pipelines and grids; test-set metrics, classification reports and saved predictions; confusion-matrix, ROC, metric-comparison and PCA plots |
-| **M2** | Large | `src/mlp_model.py`, `src/model_training.py`, `src/__init__.py` | MLP pipeline, grid and architecture/convergence analysis; cross-validated tuning of all models with convergence-warning tracking; package setup |
-| **M3** | Small | `src/data_loader.py`, `src/preprocessing.py` | Dataset loading and validation; stratified split and leakage-safe scaling pipeline builder |
-| **M4** | Small | `src/eda.py`, `src/config.py` | Exploratory data analysis and figures; project-wide constants, paths, class names, warning filters and plot theme |
-| **M5** | Small | `main.py`, `README.md` (and `requirements.txt`) | Pipeline orchestration, final summary and output listing; project documentation and dependency list |
+| Member | Files | Responsibility |
+|---|---|---|
+| **M1: Yajat** | `src/evaluation.py`, `src/visualizations.py`, `src/svm_models.py` | Linear/Polynomial/RBF SVM pipelines and grids; test-set metrics, classification reports and saved predictions; confusion-matrix, ROC, metric-comparison and PCA plots |
+| **M2: Aditya** | `src/mlp_model.py`, `src/model_training.py`, `src/__init__.py` | MLP pipeline, grid and architecture/convergence analysis; cross-validated tuning of all models with convergence-warning tracking; package setup |
+| **M3: Sai** | `src/data_loader.py`, `src/preprocessing.py` | Dataset loading and validation; stratified split and leakage-safe scaling pipeline builder |
+| **M4: Varun** | `src/eda.py`, `src/config.py` | Exploratory data analysis and figures; project-wide constants, paths, class names, warning filters and plot theme |
+| **M5: Abhishek** | `main.py`, `README.md` (and `requirements.txt`) | Pipeline orchestration, final summary and output listing; project documentation and dependency list |
 
 ### Interfaces between members
 
